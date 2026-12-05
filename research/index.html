@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a11">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Skyfall Sentinel: an independent cybersecurity research and security validation platform concept under development by Skyfall Creations.">
+  <link rel="canonical" href="https://www.skyfallcreations.com/research/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261014-2238">
+  <title>Skyfall Sentinel | Skyfall Creations Research</title>
+  <style>
+    :root{color-scheme:dark;--bg:#060a11;--panel:#0b1421;--text:#f6f9ff;--muted:#b4c1d3;--cyan:#40d8ff;--line:#29384c;--red:#ff9296;--blue:#8ebdff;--purple:#c7afff}
+    *{box-sizing:border-box}
+    html{background:var(--bg);scroll-behavior:auto}
+    body{margin:0;color:var(--text);background:radial-gradient(ellipse at 75% 0%,#10223b 0,transparent 44%),var(--bg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+    a{color:var(--cyan)}
+    a:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+    .wrap{max-width:1060px;margin:auto;padding:0 26px}
+    .mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:25px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+    .brand{font-weight:750;letter-spacing:.12em;color:var(--text);text-decoration:none}
+    .eyebrow{font-size:.77rem;text-transform:uppercase;letter-spacing:.18em;color:var(--cyan);font-weight:700}
+    .hero{padding:64px 0 42px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(2.4rem,7vw,5.1rem);line-height:1.06;letter-spacing:-.055em;margin-bottom:14px}
+    h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:15px}
+    h3{font-size:1.06rem;line-height:1.35;margin-bottom:8px}
+    .sub{font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--muted);line-height:1.4;margin-bottom:24px}
+    .lead{font-size:1.08rem;max-width:760px;color:var(--muted)}
+    .status{display:inline-block;border:1px solid #52657c;border-radius:5px;padding:4px 11px;margin-bottom:22px;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:#dce8f8;text-transform:uppercase}
+    section{padding:30px 0;border-top:1px solid var(--line)}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .panel p:last-child{margin-bottom:0}
+    .panel p,.muted,figcaption,li{color:var(--muted)}
+    .red{border-top:3px solid var(--red)}.red h3{color:var(--red)}
+    .blue{border-top:3px solid var(--blue)}.blue h3{color:var(--blue)}
+    .purple{border-top:3px solid var(--purple)}.purple h3{color:var(--purple)}
+    figure{margin:22px 0 0}
+    .connector{height:28px;display:grid;place-items:center;color:var(--muted);font-size:1.4rem;line-height:1}
+    .engine{text-align:center;border-color:#477a9b;background:#102033}
+    .engine h3{color:var(--cyan)}
+    .nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .nodes .panel{padding:14px;text-align:center;font-size:.88rem;font-weight:600}
+    figcaption{font-size:.85rem;margin-top:12px}
+    .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    ul{padding-left:1.2rem;margin:10px 0 0}
+    li+li{margin-top:7px}
+    .foot{padding:26px 0 40px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+    .note{border-left:3px solid var(--cyan);padding-left:16px;color:var(--muted);margin:20px 0 0}
+    @media(max-width:650px){.wrap{padding:0 18px}.hero{padding:42px 0 26px}.cards,.two{grid-template-columns:1fr}.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.mast{align-items:flex-start;flex-direction:column;gap:6px}.panel{padding:17px}}
+    @media print{body{background:white;color:#111} .panel,.engine{background:white;color:#111;border-color:#bbb;break-inside:avoid} .panel p,.muted,figcaption,li,.lead,.sub,.note,.foot,.status,.brand,.eyebrow,.engine h3,.red h3,.blue h3,.purple h3{color:#222} .hero{padding:24px 0} a{color:#222} section{padding:15px 0}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="brand" href="/">SKYFALL CREATIONS</a>
+      <span class="muted">Independent research &amp; development</span>
+    </header>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">Cybersecurity / Research</p>
+        <span class="status">Proposed platform · In development</span>
+        <h1>Skyfall Sentinel</h1>
+        <p class="sub">AI Security Research &amp; Validation Platform</p>
+        <p class="lead">Sentinel is a proposed integration of my ongoing work in network security, Linux research environments, local AI and software development. The goal is to bring defensive analysis, authorized security assessment and validation into a single research workflow, where findings can be understood, reproduced safely and used to improve defenses.</p>
+      </header>
+      <section aria-labelledby="architecture">
+        <p class="eyebrow">01 / System design</p>
+        <h2 id="architecture">Proposed software architecture</h2>
+        <figure aria-labelledby="architecture" aria-describedby="architecture-caption">
+          <div class="cards">
+            <article class="panel red"><h3>Red Team</h3><p>Authorized testing and vulnerability research in explicitly approved environments.</p></article>
+            <article class="panel blue"><h3>Blue Team</h3><p>Defensive monitoring, log analysis, investigation and remediation.</p></article>
+            <article class="panel purple"><h3>Purple Team</h3><p>Validate detection and defensive improvements against controlled security exercises.</p></article>
+          </div>
+          <div class="connector" aria-hidden="true">↓</div>
+          <div class="panel engine"><h3>AI-assisted analysis engine</h3><p>Proposed Claude integration · Local AI models · Human oversight</p></div>
+          <div class="connector" aria-hidden="true">↓</div>
+          <div class="nodes">
+            <div class="panel">Linux research nodes</div>
+            <div class="panel">Network telemetry</div>
+            <div class="panel">Security laboratories</div>
+            <div class="panel">Reporting &amp; audit logs</div>
+          </div>
+          <figcaption id="architecture-caption">Conceptual architecture, not a deployed system diagram. The modules describe planned responsibilities rather than verified integrations.</figcaption>
+        </figure>
+      </section>
+      <section aria-labelledby="workflow">
+        <p class="eyebrow">02 / Research workflow</p>
+        <h2 id="workflow">From evidence to security improvement</h2>
+        <div class="two">
+          <article class="panel"><h3>Collect &amp; understand</h3><p>Use approved diagnostic tools and relevant telemetry to identify security issues. The intended workflow filters sensitive data before model-assisted analysis.</p></article>
+          <article class="panel"><h3>Analyze &amp; prioritize</h3><p>Review findings, source code and configuration with AI assistance. A human evaluates the evidence and determines whether a finding is actionable.</p></article>
+          <article class="panel"><h3>Validate &amp; remediate</h3><p>Confirm findings within the authorized research scope, develop corrective changes and evaluate whether defenses improve.</p></article>
+          <article class="panel"><h3>Document &amp; review</h3><p>Record the testing scope, observations, limitations and remediation outcomes so results remain traceable and reproducible.</p></article>
+        </div>
+      </section>
+      <section aria-labelledby="model">
+        <p class="eyebrow">03 / Model integration</p>
+        <h2 id="model">How Claude would be used</h2>
+        <p class="muted">Claude is being considered as an analysis and software engineering assistant: interpreting security findings, reviewing code, helping explain vulnerabilities, preparing documentation and recommending defensive improvements. Local models and conventional security tools are also part of the proposed design. The integration is not represented as a working production service.</p>
+        <p class="muted">Initial development is intended for my own code, infrastructure and isolated laboratories. The initial design does not give customers access to the model or its outputs. Any future offering involving customer data, systems or model output would require a separate review of the applicable authorization, provider terms, security and privacy requirements before release.</p>
+      </section>
+      <section aria-labelledby="controls">
+        <p class="eyebrow">04 / Research boundaries</p>
+        <h2 id="controls">Security, authorization &amp; accountability</h2>
+        <p class="muted">These are design requirements for Sentinel, not a claim that every control has already been implemented or independently audited.</p>
+        <div class="two">
+          <article class="panel"><h3>Research scope</h3><ul><li>Use owned or explicitly authorized environments only.</li><li>Respect written scope, testing restrictions and responsible disclosure requirements.</li><li>Require human approval for security-sensitive actions.</li></ul></article>
+          <article class="panel"><h3>Planned safeguards</h3><ul><li>Least-privilege access and protected credentials.</li><li>Data minimization, sensitive-data handling and isolated research environments.</li><li>Traceable activity logs, review procedures and misuse incident response.</li></ul></article>
+        </div>
+      </section>
+      <section aria-labelledby="status">
+        <p class="eyebrow">05 / Development status</p>
+        <h2 id="status">Where the project stands</h2>
+        <p class="muted">I work independently on Linux and macOS development, network monitoring, local AI and related cybersecurity tools. Sentinel is the proposed framework for bringing these activities together. Its architecture, model integration and safeguards remain development objectives and will need implementation and verification before any production or customer-facing use.</p>
+        <p class="note">This page documents an independent research and development concept. It does not claim a partnership, endorsement, certification, approval of additional model access or availability of a commercial service.</p>
+      </section>
+    </main>
+    <footer class="foot">Skyfall Creations · Research &amp; development profile · December 2026<br><a href="/">www.skyfallcreations.com</a></footer>
+  </div>
+</body>
+</html>
