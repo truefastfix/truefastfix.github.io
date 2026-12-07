@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {pointerVector,tiltVector,ease,FrameBudget} from '../js/cinematic/motion.js';
+test('pointer centered and bounded outside viewport',()=>{const r={left:10,top:20,width:200,height:100};assert.deepEqual(pointerVector(110,70,r),[0,0]);assert.deepEqual(pointerVector(500,-10,r),[1,-1]);});
+test('tilt calibration, clamp, and screen rotation',()=>{assert.deepEqual(tiltVector(20,10,[20,10],0),[0,0]);assert.deepEqual(tiltVector(100,100,[20,10],0),[1,1]);const [x,y]=tiltVector(20,38,[20,10],90);assert.ok(Math.abs(x)<1e-10);assert.equal(y,-1);});
+test('easing is stable, bounded, and time normalized',()=>{assert.equal(ease(0,1,0),0);assert.ok(ease(0,1,16)>0);assert.ok(ease(0,1,1000)<1);assert.equal(ease(1,1,16),1);});
+test('frame budget never reduces good performance and downgrades prolonged slow frames',()=>{const b=new FrameBudget();for(let i=0;i<200;i++)assert.equal(b.sample(16),'keep');assert.equal(b.scale,1);const slow=new FrameBudget();let actions=[];for(let i=0;i<270;i++)actions.push(slow.sample(35));assert.equal(actions[89],'resize');assert.equal(actions[179],'resize');assert.equal(actions[269],'lite');assert.equal(slow.scale,.64);});
+test('very slow frames trigger fallback; lifecycle reset discards stale samples',()=>{const b=new FrameBudget();for(let i=0;i<45;i++)b.sample(1000);b.resetSamples();for(let i=0;i<89;i++)assert.equal(b.sample(1000),'keep');assert.equal(b.sample(1000),'resize');assert.equal(b.scale,.8);assert.equal(b.sample(NaN),'keep');});

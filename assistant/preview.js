@@ -1,5 +1,5 @@
 import api, { Session, Guard } from './worker.js';
-import { SITE } from './preview-assets.js';
+import { SITE, CINEMATIC_ASSET_REF } from './preview-assets.js';
 export { Session, Guard };
 export default {
   async fetch(request, env, ctx) {
@@ -12,6 +12,10 @@ export default {
     if(url.pathname==='/__qa/mobile') return new Response('<!doctype html><meta name="viewport" content="width=device-width"><title>Skyfall mobile layout check</title><style>body{margin:0;background:#18212d;color:white;font:16px sans-serif}h1{font-size:18px}iframe{display:block;width:390px;height:844px;border:1px solid #789;max-width:100vw}</style><h1>390px responsive layout check</h1><iframe title="Skyfall mobile preview" src="/?qa-embed=1"></iframe>',{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; style-src 'unsafe-inline'; frame-src 'self'; frame-ancestors 'none'"}});
     if(url.searchParams.get('qa-embed')==='1') headers['Content-Security-Policy']=headers['Content-Security-Policy'].replace("frame-ancestors 'none'","frame-ancestors 'self'");
     if (entry) return new Response(request.method === 'HEAD' ? null : entry.content, {headers:{...headers,'Content-Type':entry.type}});
+    if (/^\/assets\/cinematic\/(office-(1280|1920|2560|3840|5120|portrait-(540|900|1440))\.webp|depth-(landscape|portrait)\.png)$/.test(url.pathname)) {
+      const upstream = await fetch(`https://raw.githubusercontent.com/truefastfix/truefastfix.github.io/${CINEMATIC_ASSET_REF}${url.pathname}`);
+      return new Response(request.method === 'HEAD' ? null : upstream.body, {status:upstream.status,headers:{...headers,'Content-Type':url.pathname.endsWith('.png')?'image/png':'image/webp','Cache-Control':'public,max-age=86400'}});
+    }
     if (/^\/assets\/hero\/office-(1280|1920|2560|3840|5120|portrait-(540|900|1440))\.webp$/.test(url.pathname)) {
       const upstream = await fetch(`https://raw.githubusercontent.com/truefastfix/truefastfix.github.io/cca8c866f058ff9282e77b21d96cecd04b9702d7${url.pathname}`);
       return new Response(request.method === 'HEAD' ? null : upstream.body, {status:upstream.status,headers:{...headers,'Content-Type':'image/webp','Cache-Control':'public,max-age=86400'}});
