@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "source_sha256": "df57e6c4888bdbb55e07a8ef49b2c3d97fccb6d4556325f420979e579d34ba9e",
+  "master_dimensions": [
+    5120,
+    2880
+  ],
+  "method": "Lanczos resampling and restrained unsharp mask; no native 5K detail claim",
+  "depth": "hand-authored relative depth, not metric",
+  "portrait_crop": [
+    2380,
+    0,
+    4000,
+    2880
+  ],
+  "assets": [
+    {
+      "file": "office-1280.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 166500,
+      "sha256": "4f0d83e80461c19b783056df2e4d7e6fce977b18961ab8a3525d5a0344b1027d",
+      "budget": 250000,
+      "quality": 88
+    },
+    {
+      "file": "office-1920.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 277670,
+      "sha256": "f5608a83fd91dd4b355cca8bf7f44cf501c5e014552a9bf241191ca2f9b16576",
+      "budget": 400000,
+      "quality": 88
+    },
+    {
+      "file": "office-2560.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 379162,
+      "sha256": "6fe93e51b41489602146b36b1f983d30278b7c7dad98fcc3b1b7b49b571afe31",
+      "budget": 650000,
+      "quality": 88
+    },
+    {
+      "file": "office-3840.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 590704,
+      "sha256": "4bc65608d0bb068718633a98b4103f030ed8359d56453d39e3abcac1097f68c1",
+      "budget": 1000000,
+      "quality": 88
+    },
+    {
+      "file": "office-5120.webp",
+      "width": 5120,
+      "height": 2880,
+      "bytes": 831494,
+      "sha256": "51ee4179c686b7b7be7feeeb1cd3e0eeb8239d307cbf2c78855e805d9a951944",
+      "budget": 1500000,
+      "quality": 88
+    },
+    {
+      "file": "office-portrait-540.webp",
+      "width": 540,
+      "height": 960,
+      "bytes": 80960,
+      "sha256": "d3c73ea936d55fe04bd6807e6e63e9bf6cd0b56896867c2a8e2df914217077e8",
+      "budget": 140000,
+      "quality": 88
+    },
+    {
+      "file": "office-portrait-900.webp",
+      "width": 900,
+      "height": 1600,
+      "bytes": 141438,
+      "sha256": "1a081c6ba97f87254d7664a1aaaa666a7906528a42278768a21869723a132373",
+      "budget": 270000,
+      "quality": 88
+    },
+    {
+      "file": "office-portrait-1440.webp",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 240800,
+      "sha256": "4c5beb4c8ee9c8dffbdc938a1d25e43dea4b5da7d469bb6c2012aeddca83241e",
+      "budget": 500000,
+      "quality": 88
+    },
+    {
+      "file": "depth-landscape.png",
+      "width": 1024,
+      "height": 576,
+      "bytes": 26268,
+      "sha256": "a9273b5903c559f9777f72c104ddc80d353252887f7d882e2c6963db9a5769ab",
+      "budget": 120000
+    },
+    {
+      "file": "depth-portrait.png",
+      "width": 576,
+      "height": 1024,
+      "bytes": 19185,
+      "sha256": "1d3dc8cc917851d60cb6348d1b91e54676ab12a7ceb4747f092b2fce3da3711a",
+      "budget": 120000
+    }
+  ]
+}

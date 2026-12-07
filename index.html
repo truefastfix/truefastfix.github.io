@@ -15,6 +15,7 @@
   <title>Skyfall Creations — Ask What We Can Build</title>
   <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261014-2238">
   <link rel="stylesheet" href="/styles.css?v=20261207-hero2">
+  <link rel="stylesheet" href="/cinematic.css?v=1.0.0">
 
   <style>
     /* Single responsive hero request; solid color while artwork loads. */
@@ -126,16 +127,22 @@
   <a class="skip-link" href="#ask-input">Skip to Ask Skyfall</a>
 
   <div class="experience" data-experience>
-    <div class="hero-media" aria-hidden="true">
+    <div class="hero-media" data-cinematic data-render-mode="static" data-running="false" aria-hidden="true">
       <picture>
         <source media="(max-width: 900px) and (max-aspect-ratio: 4/5)" type="image/webp"
-          srcset="/assets/hero/office-portrait-540.webp 540w, /assets/hero/office-portrait-900.webp 900w, /assets/hero/office-portrait-1440.webp 1440w"
+          srcset="/assets/cinematic/office-portrait-540.webp 540w, /assets/cinematic/office-portrait-900.webp 900w, /assets/cinematic/office-portrait-1440.webp 1440w"
           sizes="(min-aspect-ratio: 9/16) 100vw, 56.25vh">
-        <img src="/assets/office-hero.webp?v=20261014-2238" alt=""
-          srcset="/assets/hero/office-1280.webp 1280w, /assets/hero/office-1920.webp 1920w, /assets/hero/office-2560.webp 2560w, /assets/hero/office-3840.webp 3840w, /assets/hero/office-5120.webp 5120w"
-          sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
-          width="1672" height="941" fetchpriority="high" decoding="async">
+        <img src="/assets/cinematic/office-1920.webp" alt=""
+          srcset="/assets/cinematic/office-1280.webp 1280w, /assets/cinematic/office-1920.webp 1920w, /assets/cinematic/office-2560.webp 2560w, /assets/cinematic/office-3840.webp 3840w, /assets/cinematic/office-5120.webp 5120w"
+          sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh" width="1672" height="941" fetchpriority="high" decoding="async">
       </picture>
+      <svg class="cinematic-fx" data-cinematic-fx viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="sf-light"><stop stop-color="#63caff" stop-opacity=".7"/><stop offset="1" stop-color="#138cff" stop-opacity="0"/></radialGradient><clipPath id="sf-window"><path d="M1040 257 L1175 239 L1180 450 L1040 469 Z M1205 235 L1483 203 L1485 437 L1210 455 Z M1505 201 L1620 184 L1620 424 L1511 435 Z"/></clipPath></defs>
+        <ellipse class="light" cx="1010" cy="555" rx="330" ry="38" fill="url(#sf-light)"/>
+        <ellipse class="light" cx="1104" cy="454" rx="100" ry="55" fill="url(#sf-light)"/>
+        <g clip-path="url(#sf-window)"><g class="traffic"><path d="M1063 319h30" stroke="#57b9ff" stroke-opacity=".6" stroke-width="1.5"/><circle cx="1093" cy="319" r="2.4" fill="#d8f7ff"/></g></g>
+      </svg>
+      <canvas hidden></canvas>
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
@@ -150,6 +157,14 @@
       </a>
 
       <nav class="top-links" aria-label="Primary">
+        <div class="cinematic-controls" data-cinematic-controls hidden>
+          <label for="cinematic-quality">Scene</label>
+          <select id="cinematic-quality" data-cinematic-quality aria-label="Scene motion quality">
+            <option value="auto">Auto</option><option value="static">Still</option><option value="lite">Lite</option><option value="depth">Depth</option>
+          </select>
+          <button type="button" data-cinematic-tilt aria-pressed="false" hidden>Enable tilt</button>
+          <span class="cinematic-status" data-cinematic-status role="status" aria-live="polite">Still scene</span>
+        </div>
         <a href="#contact-form" data-contact-mode="project">Contact</a>
       </nav>
     </header>
@@ -271,5 +286,6 @@
   </noscript>
 
   <script src="/app.js?v=20261120-ai3" defer></script>
+  <script type="module" src="/js/cinematic/engine.js?v=1.0.0"></script>
 </body>
 </html>

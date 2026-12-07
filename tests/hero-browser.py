@@ -25,6 +25,7 @@ try:
         for w,h,dpr,expected in cases:
             context = browser.new_context(viewport={"width":w,"height":h},device_scale_factor=dpr)
             page = context.new_page()
+            page.add_init_script("localStorage.setItem('skyfall-cinematic-mode', 'static')")
             # This test is static frontend QA; real API/provider endpoints are intentionally not called.
             def route_request(route):
                 if route.request.url.startswith(origin+"/") and "/api/skyfall/" not in route.request.url:
@@ -34,7 +35,7 @@ try:
             page.route("**/*",route_request)
             hero_requests = []
             page.on("request",lambda req: hero_requests.append(urlparse(req.url).path)
-                if "/assets/hero/" in req.url or "/assets/office-hero.webp" in req.url else None)
+                if "/assets/cinematic/office-" in req.url or "/assets/office-hero.webp" in req.url else None)
             page.goto(origin+"/",wait_until="load")
             page.wait_for_function("document.querySelector('.hero-media img').complete && document.querySelector('.hero-media img').naturalWidth > 0")
             image = page.locator(".hero-media img")

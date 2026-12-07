@@ -1,0 +1,31 @@
+name: Verify Skyfall cinematic engine (no deployment)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cinematic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run check && npm test
+      - run: node --check js/cinematic/engine.js && node --check js/cinematic/depth-renderer.js && node --check js/cinematic/motion.js
+      - run: node --test tests/cinematic-motion.test.mjs
+      - run: python -m pip install 'Pillow==11.3.0' 'playwright==1.56.0'
+      - run: python scripts/verify-cinematic-assets.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/hero-browser.py
+      - run: python tests/cinematic-browser.py

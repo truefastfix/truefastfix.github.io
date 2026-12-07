@@ -1,0 +1,22 @@
+/* Skyfall cinematic engine: isolated from the application UI. */
+.experience .hero-media[data-cinematic]{transform:none;transition:filter .6s ease;will-change:auto;overflow:hidden;pointer-events:none;}
+.experience .hero-media[data-cinematic] picture{display:block;width:100%;height:100%;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(1.035);transform-origin:center;}
+.experience .hero-media[data-cinematic] img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transform:none;transition:none;will-change:auto;}
+.experience .hero-media[data-cinematic] canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+.experience .hero-media[data-cinematic] canvas[hidden]{display:none!important;}
+.cinematic-fx{position:absolute;inset:0;width:100%;height:100%;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(1.035);opacity:0;pointer-events:none;}
+[data-cinematic][data-render-mode="lite"][data-running="true"] .cinematic-fx{opacity:1;}
+.cinematic-fx .light{animation:sf-pulse 7s ease-in-out infinite alternate;animation-play-state:paused;}
+.cinematic-fx .traffic{animation:sf-traffic 29s linear infinite;animation-play-state:paused;}
+[data-cinematic][data-running="true"][data-render-mode="lite"] .light,[data-cinematic][data-running="true"][data-render-mode="lite"] .traffic{animation-play-state:running;}
+@keyframes sf-pulse{from{opacity:.12;}to{opacity:.56;}}
+@keyframes sf-traffic{0%{transform:translateX(-30px);opacity:0;}8%{opacity:.8;}88%{opacity:.8;}100%{transform:translateX(390px);opacity:0;}}
+.experience .hero-vignette{background:linear-gradient(90deg,rgba(2,6,13,.86),rgba(2,6,13,.56) 35%,rgba(2,6,13,.10) 65%,rgba(2,6,13,.14)),linear-gradient(0deg,rgba(2,6,13,.66),transparent 38%,transparent 80%,rgba(2,6,13,.48));}
+.experience.is-active .hero-media[data-cinematic]{filter:brightness(.75);}
+.cinematic-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;}
+.cinematic-controls label{color:#d8e8f8;font-size:11px;white-space:nowrap;}
+.cinematic-controls select,.cinematic-controls button{font:inherit;font-size:12px;color:#e9f4ff;border:1px solid #456681;background:#081827eb;padding:8px 10px;border-radius:9px;min-height:36px;cursor:pointer;}
+.cinematic-controls select:focus-visible,.cinematic-controls button:focus-visible{outline:2px solid #87d6ff;outline-offset:3px;}
+.cinematic-status{flex-basis:100%;max-width:235px;color:#b5cce1;font-size:10px;line-height:1.3;text-align:right;}
+@media(max-width:640px){.topbar{align-items:flex-start;}.top-links{gap:8px;flex-wrap:wrap;justify-content:flex-end;}.cinematic-controls{gap:5px;}.cinematic-controls label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}.cinematic-controls select,.cinematic-controls button{font-size:10px;min-height:32px;padding:5px 6px;}.experience .hero-vignette{background:linear-gradient(0deg,rgba(2,6,13,.94),rgba(2,6,13,.67) 35%,transparent 80%,rgba(2,6,13,.25));}}
+@media(prefers-reduced-motion:reduce){.experience .hero-media[data-cinematic] picture{transform:none!important;}.cinematic-fx{display:none!important;}.experience .hero-media[data-cinematic] canvas{display:none!important;}}
