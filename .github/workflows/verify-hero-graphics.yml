@@ -1,0 +1,25 @@
+name: Verify responsive hero graphics
+on:
+  pull_request:
+    branches: [main]
+    paths: ['index.html','styles.css','assets/hero/**','scripts/build-hero-assets.py','tests/hero-browser.py','assistant/preview.js','.github/workflows/verify-hero-graphics.yml']
+  push:
+    branches: [main]
+    paths: ['index.html','styles.css','assets/hero/**','scripts/build-hero-assets.py','tests/hero-browser.py','assistant/preview.js','.github/workflows/verify-hero-graphics.yml']
+permissions:
+  contents: read
+jobs:
+  graphics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'opencv-contrib-python-headless==4.11.0.86' 'numpy==2.2.6' 'Pillow==11.3.0' 'playwright==1.56.0'
+      - run: python scripts/build-hero-assets.py --verify
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/hero-browser.py

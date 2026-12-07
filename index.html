@@ -14,17 +14,11 @@
   <meta property="og:url" content="https://www.skyfallcreations.com/">
   <title>Skyfall Creations — Ask What We Can Build</title>
   <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261014-2238">
-  <link rel="preload" href="/assets/office-hero.webp?v=20261014-2238" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=20261207-5k1">
+  <link rel="stylesheet" href="/styles.css?v=20261207-hero2">
 
   <style>
-    /* Deployment-safe hero fallback. */
-    .experience {
-      background:
-        linear-gradient(90deg, rgba(3,6,11,.18), rgba(3,6,11,.04)),
-        url("/assets/office-hero.webp?v=20261014-2238") center center / cover no-repeat,
-        #070b12 !important;
-    }
+    /* Single responsive hero request; solid color while artwork loads. */
+    .experience { background: #070b12 !important; }
     .hero-media { z-index: 0 !important; pointer-events: none; }
     .hero-vignette { z-index: 1 !important; }
     .hero-grid { z-index: 2 !important; }
@@ -133,7 +127,15 @@
 
   <div class="experience" data-experience>
     <div class="hero-media" aria-hidden="true">
-      <img src="/assets/office-hero.webp?v=20261014-2238" alt="">
+      <picture>
+        <source media="(max-width: 900px) and (max-aspect-ratio: 4/5)" type="image/webp"
+          srcset="/assets/hero/office-portrait-540.webp 540w, /assets/hero/office-portrait-900.webp 900w, /assets/hero/office-portrait-1440.webp 1440w"
+          sizes="(min-aspect-ratio: 9/16) 100vw, 56.25vh">
+        <img src="/assets/office-hero.webp?v=20261014-2238" alt=""
+          srcset="/assets/hero/office-1280.webp 1280w, /assets/hero/office-1920.webp 1920w, /assets/hero/office-2560.webp 2560w, /assets/hero/office-3840.webp 3840w, /assets/hero/office-5120.webp 5120w"
+          sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
+          width="1672" height="941" fetchpriority="high" decoding="async">
+      </picture>
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>

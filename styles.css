@@ -836,3 +836,9 @@ a { color: inherit; }
   .contact-panel .contact-field textarea { min-height: clamp(132px, 7vw, 300px); }
   .contact-panel .contact-submit { min-height: clamp(48px, 2.5vw, 100px); }
 }
+
+/* Responsive, preprocessed hero artwork. Portrait assets are already cropped. */
+.hero-media picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 900px) and (max-aspect-ratio: 4/5) {
+  .hero-media img { object-position: center; }
+}
