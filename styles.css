@@ -732,3 +732,107 @@ a { color: inherit; }
 .ask-field input {min-width:0;width:100%;}
 .ask-field .ai-button {white-space:nowrap;align-self:center;}
 [data-ai-status] {display:block;opacity:1 !important;}
+
+/* UHD / 5K: scale the interface by CSS viewport, not physical screen pixels.
+   A 5K Retina screen may expose a 2560px-wide CSS viewport. Keep smaller
+   viewports and browser zoom behavior on the existing responsive rules. */
+@media (min-width: 2000px) and (min-height: 900px) {
+  :root {
+    --safe-top: max(clamp(22px, 1.15vw, 52px), env(safe-area-inset-top));
+    --safe-right: max(clamp(28px, 1.4vw, 64px), env(safe-area-inset-right));
+    --safe-bottom: max(clamp(22px, 1.15vw, 52px), env(safe-area-inset-bottom));
+    --safe-left: max(clamp(28px, 1.4vw, 64px), env(safe-area-inset-left));
+  }
+
+  body { overflow-x: hidden; overflow-y: auto; }
+  .brand { gap: clamp(12px, .65vw, 28px); }
+  .brand img { width: clamp(44px, 2.25vw, 96px); height: auto; aspect-ratio: 1; }
+  .brand strong { font-size: clamp(12px, .65vw, 26px); }
+  .brand small { font-size: clamp(10px, .53vw, 21px); }
+  .top-links a { font-size: clamp(14px, .75vw, 30px); padding-block: 12px; }
+
+  .stage {
+    width: min(43vw, 1680px);
+    margin-left: clamp(124px, 6vw, 300px);
+    padding-top: clamp(58px, 5vh, 150px);
+    padding-bottom: clamp(108px, 8vh, 240px);
+  }
+  .intro { width: min(100%, 1500px); }
+  .intro h1 {
+    max-width: none;
+    font-size: clamp(88px, min(4.2vw, 8vh), 168px);
+  }
+  .availability { font-size: clamp(13px, .7vw, 26px); }
+  .availability span { width: clamp(8px, .42vw, 16px); height: clamp(8px, .42vw, 16px); }
+  .intro-copy {
+    width: min(100%, 65ch);
+    font-size: clamp(18px, .95vw, 36px);
+    margin-top: clamp(22px, 1.1vw, 48px);
+  }
+
+  .conversation-shell, .experience.is-active .conversation-shell {
+    width: min(100%, 1500px);
+  }
+  .conversation-shell { margin-top: clamp(34px, 1.8vw, 80px); }
+  .experience.is-active .conversation-shell { margin-top: 0; }
+  .experience.is-active .stage {
+    padding-top: clamp(110px, 8vh, 240px);
+    padding-bottom: clamp(130px, 9vh, 260px);
+  }
+  .experience.is-active .conversation {
+    max-height: min(46svh, clamp(460px, 24vw, 1100px));
+  }
+  .turn, .welcome-note { padding: clamp(16px, 1vw, 38px); overflow-wrap: anywhere; }
+  .turn p { font-size: clamp(16px, .9vw, 32px); max-width: 72ch; }
+  .welcome-note p { font-size: clamp(15px, .8vw, 29px); max-width: 72ch; }
+  .turn-label { font-size: clamp(11px, .58vw, 21px); }
+  .assistant-mark {
+    width: clamp(30px, 1.5vw, 60px);
+    height: clamp(30px, 1.5vw, 60px);
+    font-size: clamp(13px, .65vw, 26px);
+  }
+
+  .ask-field {
+    height: clamp(68px, 3.4vw, 144px);
+    grid-template-columns: clamp(24px, 1.25vw, 52px) minmax(0, 1fr) auto;
+    gap: clamp(12px, .7vw, 30px);
+    padding-inline: clamp(18px, 1vw, 44px);
+    border-radius: clamp(19px, 1vw, 44px);
+  }
+  .search-glyph { width: clamp(18px, .95vw, 38px); height: clamp(18px, .95vw, 38px); }
+  .search-glyph::after { width: clamp(7px, .36vw, 15px); }
+  .ask-field input { font-size: clamp(16px, .9vw, 34px); }
+  .ask-help { font-size: clamp(12px, .65vw, 25px); }
+  .ai-button {
+    font-size: clamp(14px, .72vw, 28px);
+    min-height: clamp(44px, 2.2vw, 90px);
+    padding: clamp(9px, .48vw, 20px) clamp(13px, .72vw, 30px);
+  }
+  .brief-panel { padding: clamp(20px, 1vw, 44px); }
+  .brief-panel h2 { font-size: clamp(22px, 1.1vw, 42px); }
+  .brief-panel p, .brief-panel label, .ai-privacy { font-size: clamp(15px, .8vw, 29px); }
+  .brief-panel textarea { font: inherit; font-size: clamp(16px, .85vw, 30px); line-height: 1.6; }
+
+  .footer { font-size: clamp(11px, .58vw, 23px); }
+  .side-note { right: clamp(30px, 1.5vw, 68px); font-size: clamp(10px, .5vw, 19px); }
+  .side-note small { font-size: clamp(9px, .45vw, 17px); }
+
+  .contact-modal .contact-panel {
+    width: min(clamp(560px, 29vw, 1100px), 100%);
+    max-height: min(clamp(760px, 68vh, 1500px), calc(100svh - 44px));
+    padding: clamp(24px, 1.2vw, 52px);
+    font-size: clamp(16px, .85vw, 30px);
+  }
+  .contact-panel .contact-head h2 { font-size: clamp(25px, 1.25vw, 48px); }
+  .contact-panel .contact-head p, .contact-panel .contact-field label,
+  .contact-panel .contact-status, .contact-panel .contact-direct {
+    font-size: clamp(14px, .72vw, 27px);
+  }
+  .contact-panel .contact-close {
+    width: clamp(38px, 2vw, 78px);
+    height: clamp(38px, 2vw, 78px);
+  }
+  .contact-panel .contact-form { gap: clamp(14px, .75vw, 30px); }
+  .contact-panel .contact-field textarea { min-height: clamp(132px, 7vw, 300px); }
+  .contact-panel .contact-submit { min-height: clamp(48px, 2.5vw, 100px); }
+}
