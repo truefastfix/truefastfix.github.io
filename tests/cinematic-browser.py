@@ -24,7 +24,7 @@ try:
     for w,h,dpr,expected in cases:
       ctx=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,reduced_motion='reduce');page=ctx.new_page(); requests=[];errors=[]
       page.on('pageerror',lambda e:errors.append(str(e)))
-      page.on('request',lambda r:requests.append(urlparse(r.url).path) if '/assets/cinematic/office-' in r.url else None)
+      page.on('request',lambda r:requests.append(urlparse(r.url).path) if '/assets/immersive/office-' in r.url else None)
       page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') and '/api/skyfall/' not in r.request.url else r.abort())
       page.goto(url,wait_until='load');page.wait_for_function("document.querySelector('[data-cinematic] img').complete && document.querySelector('[data-cinematic] img').naturalWidth>0")
       page.wait_for_function("!document.querySelector('[data-cinematic-controls]').hidden")

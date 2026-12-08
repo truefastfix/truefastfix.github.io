@@ -15,7 +15,8 @@
   <title>Skyfall Creations — Ask What We Can Build</title>
   <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261014-2238">
   <link rel="stylesheet" href="/styles.css?v=20261207-hero2">
-  <link rel="stylesheet" href="/cinematic.css?v=1.0.0">
+  <link rel="stylesheet" href="/cinematic.css?v=2.0.0">
+  <link rel="stylesheet" href="/immersive.css?v=2.0.0">
 
   <style>
     /* Single responsive hero request; solid color while artwork loads. */
@@ -130,17 +131,17 @@
     <div class="hero-media" data-cinematic data-render-mode="static" data-running="false" aria-hidden="true">
       <picture>
         <source media="(max-width: 900px) and (max-aspect-ratio: 4/5)" type="image/webp"
-          srcset="/assets/cinematic/office-portrait-540.webp 540w, /assets/cinematic/office-portrait-900.webp 900w, /assets/cinematic/office-portrait-1440.webp 1440w"
+          srcset="/assets/immersive/office-portrait-540.webp 540w, /assets/immersive/office-portrait-900.webp 900w, /assets/immersive/office-portrait-1440.webp 1440w"
           sizes="(min-aspect-ratio: 9/16) 100vw, 56.25vh">
-        <img src="/assets/cinematic/office-1920.webp" alt=""
-          srcset="/assets/cinematic/office-1280.webp 1280w, /assets/cinematic/office-1920.webp 1920w, /assets/cinematic/office-2560.webp 2560w, /assets/cinematic/office-3840.webp 3840w, /assets/cinematic/office-5120.webp 5120w"
-          sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh" width="1672" height="941" fetchpriority="high" decoding="async">
+        <img src="/assets/immersive/office-1920.webp" alt=""
+          srcset="/assets/immersive/office-1280.webp 1280w, /assets/immersive/office-1920.webp 1920w, /assets/immersive/office-2560.webp 2560w, /assets/immersive/office-3840.webp 3840w, /assets/immersive/office-5120.webp 5120w"
+          sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh" width="1536" height="864" fetchpriority="high" decoding="async">
       </picture>
       <svg class="cinematic-fx" data-cinematic-fx viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs><radialGradient id="sf-light"><stop stop-color="#63caff" stop-opacity=".7"/><stop offset="1" stop-color="#138cff" stop-opacity="0"/></radialGradient><clipPath id="sf-window"><path d="M1040 257 L1175 239 L1180 450 L1040 469 Z M1205 235 L1483 203 L1485 437 L1210 455 Z M1505 201 L1620 184 L1620 424 L1511 435 Z"/></clipPath></defs>
-        <ellipse class="light" cx="1010" cy="555" rx="330" ry="38" fill="url(#sf-light)"/>
-        <ellipse class="light" cx="1104" cy="454" rx="100" ry="55" fill="url(#sf-light)"/>
-        <g clip-path="url(#sf-window)"><g class="traffic"><path d="M1063 319h30" stroke="#57b9ff" stroke-opacity=".6" stroke-width="1.5"/><circle cx="1093" cy="319" r="2.4" fill="#d8f7ff"/></g></g>
+        <defs><radialGradient id="sf-light"><stop stop-color="#63caff" stop-opacity=".7"/><stop offset="1" stop-color="#138cff" stop-opacity="0"/></radialGradient><clipPath id="sf-window"><path d="M1365 160 L1510 100 L1515 400 L1370 405 Z M1530 95 L1670 45 L1670 450 L1530 410 Z"/></clipPath></defs>
+        <ellipse class="light" cx="1170" cy="695" rx="350" ry="26" fill="url(#sf-light)"/>
+        <ellipse class="light" cx="873" cy="495" rx="74" ry="76" fill="url(#sf-light)"/>
+        <g clip-path="url(#sf-window)"><g class="traffic"><path d="M1390 254h30" stroke="#57b9ff" stroke-opacity=".6" stroke-width="1.5"/><circle cx="1420" cy="254" r="2.4" fill="#d8f7ff"/></g></g>
       </svg>
       <canvas hidden></canvas>
     </div>
@@ -163,6 +164,7 @@
             <option value="auto">Auto</option><option value="static">Still</option><option value="lite">Lite</option><option value="depth">Depth</option>
           </select>
           <button type="button" data-cinematic-tilt aria-pressed="false" hidden>Enable tilt</button>
+          <button type="button" data-immersive-open hidden>Explore Office</button>
           <span class="cinematic-status" data-cinematic-status role="status" aria-live="polite">Still scene</span>
         </div>
         <a href="#contact-form" data-contact-mode="project">Contact</a>
@@ -285,7 +287,26 @@
     </div>
   </noscript>
 
+  <dialog class="immersive-office" data-immersive-dialog aria-labelledby="immersive-title">
+    <div class="immersive-view" data-panorama-view tabindex="0" role="region" aria-label="Interactive virtual office. Drag, swipe, or use arrow keys to look around.">
+      <canvas hidden aria-hidden="true"></canvas>
+      <div class="immersive-flat" data-panorama-flat hidden aria-hidden="true"></div>
+    </div>
+    <div class="immersive-head">
+      <h2 id="immersive-title">Skyfall Virtual Office</h2>
+      <button type="button" data-panorama-close>Close ×</button>
+    </div>
+    <div class="immersive-tools">
+      <button type="button" data-panorama-out aria-label="Zoom out">−</button>
+      <button type="button" data-panorama-in aria-label="Zoom in">+</button>
+      <button type="button" data-panorama-reset>Reset view</button>
+      <button type="button" data-panorama-tilt aria-pressed="false" hidden>Enable tilt</button>
+      <p data-panorama-status role="status" aria-live="polite">Loading office panorama…</p>
+      <p>Drag or swipe · Pinch or scroll to zoom · Arrow keys · Esc to close</p>
+    </div>
+  </dialog>
   <script src="/app.js?v=20261120-ai3" defer></script>
-  <script type="module" src="/js/cinematic/engine.js?v=1.0.0"></script>
+  <script type="module" src="/js/cinematic/engine.js?v=2.0.0"></script>
+  <script type="module" src="/js/cinematic/panorama.js?v=2.0.0"></script>
 </body>
 </html>

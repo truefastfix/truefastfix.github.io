@@ -1,0 +1,19 @@
+/* Viewer has no effect on homepage layout beyond a compact navigation button. */
+.cinematic-controls [data-immersive-open]{min-height:36px;border-color:#5a9bd0;background:#09243ae8;color:#e7f5ff;white-space:nowrap}
+.cinematic-controls [data-immersive-open][hidden],.immersive-office [hidden]{display:none!important}
+.immersive-office{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060c15;color:#e7f5ff;overflow:hidden;z-index:99999}
+.immersive-office:not([open]){display:none}
+.immersive-office::backdrop{background:#02060a}
+.immersive-view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.immersive-view:active{cursor:grabbing}
+.immersive-view:focus-visible{outline:2px solid #79d7ff;outline-offset:-3px}
+.immersive-view canvas,.immersive-flat{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.immersive-flat{background-repeat:repeat-x;background-color:#060c15}
+.immersive-head,.immersive-tools{position:absolute;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:1;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+.immersive-head{top:max(16px,env(safe-area-inset-top));justify-content:space-between;pointer-events:none}
+.immersive-head h2{font:600 17px/1.3 system-ui;margin:0;background:#07111de6;border-radius:10px;padding:10px 14px;pointer-events:auto}
+.immersive-tools{bottom:max(16px,env(safe-area-inset-bottom));justify-content:center;background:#07111de6;border:1px solid #335a7b;border-radius:12px;padding:10px}
+.immersive-office button{font:600 14px/1.2 system-ui;color:#ecf7ff;background:#10273d;border:1px solid #51789b;padding:10px 13px;border-radius:8px;cursor:pointer;min-height:44px;pointer-events:auto}
+.immersive-office button:focus-visible{outline:2px solid #9fe2ff;outline-offset:2px}
+.immersive-office p{font:12px/1.4 system-ui;margin:0;text-align:center;flex-basis:100%;color:#c3d5e7}
+@media(max-width:640px){.immersive-head h2{font-size:14px}.immersive-office button{font-size:12px;padding:8px 10px}.cinematic-controls [data-immersive-open]{min-height:32px}}
