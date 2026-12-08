@@ -35,7 +35,7 @@ try:
             page.route("**/*",route_request)
             hero_requests = []
             page.on("request",lambda req: hero_requests.append(urlparse(req.url).path)
-                if "/assets/cinematic/office-" in req.url or "/assets/office-hero.webp" in req.url else None)
+                if "/assets/immersive/office-" in req.url or "/assets/office-hero.webp" in req.url else None)
             page.goto(origin+"/",wait_until="load")
             page.wait_for_function("document.querySelector('.hero-media img').complete && document.querySelector('.hero-media img').naturalWidth > 0")
             image = page.locator(".hero-media img")

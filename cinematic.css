@@ -1,10 +1,10 @@
 /* Skyfall cinematic engine: isolated from the application UI. */
 .experience .hero-media[data-cinematic]{transform:none;transition:filter .6s ease;will-change:auto;overflow:hidden;pointer-events:none;}
-.experience .hero-media[data-cinematic] picture{display:block;width:100%;height:100%;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(1.035);transform-origin:center;}
+.experience .hero-media[data-cinematic] picture{display:block;width:100%;height:100%;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(1.05);transform-origin:center;}
 .experience .hero-media[data-cinematic] img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transform:none;transition:none;will-change:auto;}
 .experience .hero-media[data-cinematic] canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
 .experience .hero-media[data-cinematic] canvas[hidden]{display:none!important;}
-.cinematic-fx{position:absolute;inset:0;width:100%;height:100%;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(1.035);opacity:0;pointer-events:none;}
+.cinematic-fx{position:absolute;inset:0;width:100%;height:100%;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(1.05);opacity:0;pointer-events:none;}
 [data-cinematic][data-render-mode="lite"][data-running="true"] .cinematic-fx{opacity:1;}
 .cinematic-fx .light{animation:sf-pulse 7s ease-in-out infinite alternate;animation-play-state:paused;}
 .cinematic-fx .traffic{animation:sf-traffic 29s linear infinite;animation-play-state:paused;}
