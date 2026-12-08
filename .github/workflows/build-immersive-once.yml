@@ -1,0 +1,54 @@
+name: Build immersive artwork (feature branch only)
+on:
+  push:
+    branches: [feature/immersive-office-v2]
+    paths: ['assets/immersive/source-hero.jpg','assets/immersive/source-panorama.png','scripts/build-immersive-assets.py','.github/workflows/build-immersive-once.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/build-immersive-assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: immersive-art
+          path: assets/immersive/
+          if-no-files-found: error
+  commit-assets:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: immersive-art
+          path: assets/immersive/
+      - name: Commit generated assets to isolated feature branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feature/immersive-office-v2
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/immersive/
+          git diff --cached --quiet && exit 1
+          git commit -m 'Generate and verify V2 responsive and panorama artwork'
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/feature/immersive-office-v2
